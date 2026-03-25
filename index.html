@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informativo LC 224/2025 — QI Assessoria</title>
+  
+  <!-- Novas fontes para mudar completamente a identidade visual -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Paleta Azul e Dourado */
+      --brand-gold: #D4AF37;
+      --brand-gold-light: #F1D570;
+      --brand-gold-glow: rgba(212, 175, 55, 0.2);
+      
+      --bg-dark: #030712;
+      --bg-panel: #0F172A;
+      --bg-surface: #1E293B;
+      
+      --border-subtle: #334155;
+      --border-focus: #D4AF37;
+      
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      
+      --danger: #EF4444;
+      --danger-bg: rgba(239, 68, 68, 0.1);
+      --success: #22C55E;
+      --success-bg: rgba(34, 197, 94, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ====== TOP ALERT BAR ====== */
+    .top-bar {
+      background: linear-gradient(90deg, #0F172A 0%, var(--brand-gold) 50%, #0F172A 100%);
+      color: var(--bg-dark);
+      text-align: center;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .top-bar .countdown-pill {
+      background: var(--bg-dark);
+      color: var(--brand-gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    /* ====== HEADER (Novo Layout) ====== */
+    .site-header {
+      padding: 40px 5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at top, var(--bg-surface) 0%, var(--bg-dark) 80%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .header-titles h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--brand-gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .header-titles h2 {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .header-address {
+      margin-top: 15px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      display: inline-block;
+    }
+
+    /* ====== MAIN CONTAINER ====== */
+    .container {
+      max-width: 1280px;
+      margin: 40px auto;
+      padding: 0 5%;
+    }
+
+    /* ====== BENTO GRID LAYOUT (Totalmente Novo) ====== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .bento-box {
+      background: var(--bg-panel);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .bento-box:hover {
+      border-color: var(--brand-gold);
+      transform: translateY(-3px);
+    }
+
+    /* Distribuição do Bento */
+    .box-highlight { grid-column: span 12; background: linear-gradient(135deg, var(--bg-panel) 0%, #172340 100%); position: relative; overflow: hidden; }
+    .box-card { grid-column: span 6; display: flex; align-items: flex-start; gap: 20px; }
+    
+    @media (max-width: 900px) {
+      .box-card { grid-column: span 12; }
+    }
+
+    /* Textos dentro do Bento */
+    .box-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      color: var(--text-main);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .box-title i { font-style: normal; font-size: 24px; color: var(--brand-gold); }
+    
+    .highlight-text {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      position: relative;
+      z-index: 2;
+    }
+    .highlight-text strong { color: var(--brand-gold); }
+    
+    .card-icon-large {
+      font-size: 40px;
+      background: var(--bg-surface);
+      padding: 15px;
+      border-radius: 16px;
+      color: var(--brand-gold);
+    }
+    .card-content h3 { font-size: 18px; margin-bottom: 8px; }
+    .card-content p { font-size: 13px; color: var(--text-muted); }
+    .card-data { font-family: 'JetBrains Mono', monospace; font-size: 24px; color: var(--brand-gold); display: block; margin-top: 10px; font-weight: 600; }
+
+    /* ====== CALC COMPARTMENT ====== */
+    .calc-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 768px) { .calc-wrapper { grid-template-columns: 1fr; } }
+    .calc-list { list-style: none; }
+    .calc-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border-subtle);
+      font-size: 14px;
+    }
+    .calc-list li:last-child { border-bottom: none; }
+    .calc-value { font-family: 'JetBrains Mono'; font-weight: 600; }
+    .val-gold { color: var(--brand-gold); }
+    .val-red { color: var(--danger); }
+    .calc-header { font-size: 12px; text-transform: uppercase; color: var(--brand-gold); letter-spacing: 1px; margin-bottom: 10px; font-weight: 700; }
+
+    /* ====== VERTICAL TIMELINE (Novo Layout) ====== */
+    .timeline-vertical {
+      border-left: 2px solid var(--border-subtle);
+      margin-left: 20px;
+      padding-left: 30px;
+    }
+    .timeline-step {
+      position: relative;
+      margin-bottom: 30px;
+    }
+    .timeline-step:last-child { margin-bottom: 0; }
+    .timeline-step::before {
+      content: '';
+      position: absolute;
+      left: -39px;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-panel);
+      border: 3px solid var(--border-subtle);
+      transition: all 0.3s;
+    }
+    .timeline-step.done::before { border-color: var(--success); background: var(--success); box-shadow: 0 0 10px var(--success); }
+    .timeline-step.active::before { border-color: var(--brand-gold); background: var(--brand-gold); box-shadow: 0 0 10px var(--brand-gold); }
+    
+    .step-date { font-family: 'JetBrains Mono'; font-size: 13px; color: var(--brand-gold); margin-bottom: 4px; }
+    .step-desc { font-size: 15px; color: var(--text-main); font-weight: 600; }
+    .step-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* ====== EXCEPTIONS LIST (Novo Layout) ====== */
+    .exc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 15px;
+    }
+    .exc-item {
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-radius: 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 3px solid var(--success);
+    }
+    .exc-item i { font-style: normal; color: var(--success); }
+
+    /* ====== TAGS ====== */
+    .tags-container { display: flex; flex-wrap: wrap; gap: 8px; }
+    .law-tag {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .law-tag strong { color: var(--text-main); display: block; margin-bottom: 2px; }
+
+    /* ====== TABLE AREA (Dashboard Style) ====== */
+    .table-container {
+      background: var(--bg-panel);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      padding: 30px;
+    }
+    .controls-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    
+    /* Toggle Switches for Tabs */
+    .custom-tabs {
+      display: inline-flex;
+      background: var(--bg-dark);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-family: 'Outfit';
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-gold);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .search-input {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: 'Outfit';
+      width: 250px;
+    }
+    .search-input:focus { outline: none; border-color: var(--brand-gold); }
+
+    .filter-group { display: flex; gap: 8px; }
+    .f-btn {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .f-btn.active { background: var(--brand-gold-glow); border-color: var(--brand-gold); color: var(--brand-gold); }
+    .f-btn.active-red { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    .table-stats { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; }
+
+    .data-table-wrapper {
+      max-height: 500px;
+      overflow-y: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+    .data-table-wrapper::-webkit-scrollbar { width: 8px; }
+    .data-table-wrapper::-webkit-scrollbar-track { background: var(--bg-dark); }
+    .data-table-wrapper::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: var(--bg-surface);
+      padding: 14px 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--brand-gold);
+      position: sticky;
+      top: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    tr.impacted td { background: var(--danger-bg); }
+    
+    .badge-status {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .badge-status.red { background: var(--danger-bg); color: #FCA5A5; border: 1px solid var(--danger); }
+    .badge-status.green { background: var(--success-bg); color: #86EFAC; border: 1px solid var(--success); }
+
+    .cat-pill {
+      font-size: 11px;
+      background: var(--bg-dark);
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      display: inline-block;
+      max-width: 150px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: var(--bg-panel);
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 60px;
+    }
+    .footer-brand {
+      font-family: 'Montserrat';
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand-gold);
+      margin-bottom: 10px;
+    }
+    .footer-info {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-info a { color: var(--brand-gold); text-decoration: none; }
+    .footer-credits { font-size: 12px; color: #475569; }
+  </style>
+</head>
+<body>
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span>⚠️ Vigência PIS/COFINS (LC 224/2025)</span>
+    <span class="countdown-pill" id="countdown">Calculando...</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-titles">
+      <h1>QI Assessoria Contábil</h1>
+      <h2>Departamento Fiscal • Boletim Especial de Ajuste Fiscal</h2>
+    </div>
+    <div class="header-address">
+      📍 Rua Padre Calixto, 42 - Centro - Quipapá/PE
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    
+    <!-- BENTO GRID -->
+    <div class="bento-grid">
+      
+      <!-- Destaque Principal -->
+      <div class="bento-box box-highlight">
+        <h2 class="box-title"><i>📄</i> O que muda com a LC 224/2025?</h2>
+        <p class="highlight-text">
+          A Lei Complementar nº 224/2025, junto à IN RFB nº 2.305/2025, não revoga os benefícios fiscais, mas impõe uma <strong>redução obrigatória de 10%</strong> na sua utilização. Para PIS e COFINS, o novo cálculo passa a vigorar em <strong>1º de abril de 2026</strong>. Produtos que antes eram integralmente isentos passarão a ter uma carga residual, exigindo readequação imediata da precificação.
+        </p>
+      </div>
+
+      <!-- Resumo Cumulativo -->
+      <div class="bento-box box-card">
+        <div class="card-icon-large">🧾</div>
+        <div class="card-content">
+          <h3>Lucro Presumido</h3>
+          <p>Impacto sobre Alíquota Zero (PIS + COFINS)</p>
+          <span class="card-data">0,365%</span>
+          <p style="margin-top:5px;">O custo que era zero agora passa a ser 10% da alíquota padrão de 3,65%.</p>
+        </div>
+      </div>
+
+      <!-- Resumo Não Cumulativo -->
+      <div class="bento-box box-card">
+        <div class="card-icon-large">🏭</div>
+        <div class="card-content">
+          <h3>Lucro Real</h3>
+          <p>Impacto sobre a alíquota Zero</p>
+          <span class="card-data">0,925%</span>
+          <p style="margin-top:5px;">Benefício de zero para tributado com redução. A empresa pagará 0,165% de PIS e 0,76% de COFINS nas operações antes desoneradas.</p>
+        </div>
+      </div>
+
+      <!-- Cronograma -->
+      <div class="bento-box box-card" style="grid-column: span 12; align-items: stretch; flex-direction: column;">
+        <h2 class="box-title" style="margin-bottom: 25px;"><i>⏳</i> Cronograma Vertical de Vigência</h2>
+        <div class="timeline-vertical">
+          <div class="timeline-step done">
+            <div class="step-date">Dezembro / 2025</div>
+            <div class="step-desc">Publicação Legal</div>
+            <div class="step-sub">LC 224, Decreto 12.808 e IN RFB 2.305</div>
+          </div>
+          <div class="timeline-step done">
+            <div class="step-date">01 de Janeiro / 2026</div>
+            <div class="step-desc">Início IRPJ e Imposto de Importação (II)</div>
+            <div class="step-sub">Ajuste imediato nas apurações anuais/trimestrais.</div>
+          </div>
+          <div class="timeline-step active">
+            <div class="step-date">01 de Abril / 2026</div>
+            <div class="step-desc">Início PIS, COFINS, IPI e CSLL</div>
+            <div class="step-sub">Fim da carência (noventena). Nova tributação em vigor.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exceções -->
+      <div class="bento-box" style="grid-column: span 12;">
+        <h2 class="box-title"><i>🛡️</i> Blindagem: Quem não sofre impacto?</h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">De acordo com o Art. 16 da IN RFB 2305, as seguintes categorias mantém a isenção integral:</p>
+        <div class="exc-grid">
+          <div class="exc-item"><i>✓</i> Simples Nacional e MEI</div>
+          <div class="exc-item"><i>✓</i> Cesta Básica Nacional</div>
+          <div class="exc-item"><i>✓</i> Zona Franca de Manaus</div>
+          <div class="exc-item"><i>✓</i> Imunidades Constitucionais</div>
+          <div class="exc-item"><i>✓</i> Entidades Sem Fins Lucrativos</div>
+          <div class="exc-item"><i>✓</i> Minha Casa Minha Vida</div>
+          <div class="exc-item"><i>✓</i> Prouni e Setor de TIC</div>
+          <div class="exc-item"><i>✓</i> CPRB (Desoneração Folha)</div>
+        </div>
+      </div>
+
+      <!-- Calculo -->
+      <div class="bento-box" style="grid-column: span 12;">
+        <h2 class="box-title"><i>🧮</i> Simulação da Mecânica de Cálculo</h2>
+        <div class="calc-wrapper">
+          <div>
+            <div class="calc-header">Comparativo: Presumido</div>
+            <ul class="calc-list">
+              <li><span>PIS Padrão</span> <span class="calc-value">0,65%</span></li>
+              <li><span>COFINS Padrão</span> <span class="calc-value">3,00%</span></li>
+              <li><span>Redução LC 224</span> <span class="calc-value val-gold">10%</span></li>
+              <li><span>Nova Alíquota PIS</span> <span class="calc-value val-red">0,065%</span></li>
+              <li><span>Nova Alíquota COFINS</span> <span class="calc-value val-red">0,300%</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="calc-header">Comparativo: Real (Não Cumulativo)</div>
+            <ul class="calc-list">
+              <li><span>PIS Padrão</span> <span class="calc-value">1,65%</span></li>
+              <li><span>COFINS Padrão</span> <span class="calc-value">7,60%</span></li>
+              <li><span>Redução LC 224</span> <span class="calc-value val-gold">10%</span></li>
+              <li><span>Nova Alíquota PIS</span> <span class="calc-value val-red">0,165%</span></li>
+              <li><span>Nova Alíquota COFINS</span> <span class="calc-value val-red">0,760%</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Base Legal -->
+      <div class="bento-box" style="grid-column: span 12;">
+         <h2 class="box-title"><i>📚</i> Base Normativa Utilizada</h2>
+         <div class="tags-container">
+            <div class="law-tag"><strong>LC nº 224/2025</strong> Regra de corte linear de 10%</div>
+            <div class="law-tag"><strong>IN RFB nº 2.305/2025</strong> Regulamentação e Metodologia</div>
+            <div class="law-tag"><strong>Decreto nº 12.808/2025</strong> Sanção oficial do executivo</div>
+            <div class="law-tag"><strong>LC nº 214/2025</strong> Tabela da Cesta Básica (Isentos)</div>
+         </div>
+      </div>
+
+    </div>
+
+    <!-- AREA DA TABELA -->
+    <div class="table-container">
+      <h2 class="box-title" style="margin-bottom: 5px;"><i>🔍</i> Consulta de Classificação Tributária (NCM)</h2>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 25px;">Consulte se o produto do seu catálogo sofreu impacto tributário. Base técnica elaborada pelo Dep. Fiscal da QI Assessoria.</p>
+      
+      <div class="controls-header">
+        <div class="custom-tabs">
+          <button class="tab-btn active" id="tab-geral" onclick="setTab('geral')">Visão Geral</button>
+          <button class="tab-btn" id="tab-peixe" onclick="setTab('peixe')">Anexo Específico (Peixes)</button>
+        </div>
+        
+        <input type="text" class="search-input" id="searchInput" placeholder="Buscar NCM, Produto..." oninput="filterTable()">
+        
+        <div class="filter-group">
+          <button class="f-btn active" id="btn-all" onclick="setFilter('all')">Todos</button>
+          <button class="f-btn" id="btn-impact" onclick="setFilter('impact')">Com Impacto (Cobrança)</button>
+          <button class="f-btn" id="btn-noimpact" onclick="setFilter('noimpact')">Sem Impacto (Isento)</button>
+        </div>
+      </div>
+
+      <div class="table-stats" id="tableStats">Processando dados...</div>
+
+      <div class="data-table-wrapper">
+        <table id="productTable">
+          <thead>
+            <tr>
+              <th onclick="sortTable(0)">Descrição do Produto ↕</th>
+              <th onclick="sortTable(1)">Categoria ↕</th>
+              <th onclick="sortTable(2)">Cód. NCM ↕</th>
+              <th onclick="sortTable(3)">CST/Nat ↕</th>
+              <th onclick="sortTable(4)">Status PIS/COFINS (Abr/26) ↕</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Renderizado via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">QI Assessoria Contábil</div>
+    <div class="footer-info">
+      <span>📞 (81) 3685-1639</span>
+      <span>✉️ qifiscal@gmail.com</span>
+      <span>📍 Rua Padre Calixto, 42, Centro · Quipapá/PE</span>
+    </div>
+    <div class="footer-credits">
+       <strong>Paulo Eduardo</strong> — Departamento Fiscal da QI Assessoria Contábil
+    </div>
+  </footer>
+
+  <script>
+    // Base de Dados Original + NCMs Adicionados
+    const DATA = {
+      "geral": [
+        {"cat":"Produtos  - Benefícios relativos à Cesta Básica Nacional, conforme itens relacionados no Anexo I","nome":"Arroz","ncm":"1006.20  1006.30","nat":"105","impacto":false},
+        {"cat":"Produtos  - Benefícios relativos à Cesta Básica Nacional, conforme itens relacionados no Anexo I","nome":"Feijão","ncm":"0713.33.19 0713.33.29 0713.33.99","nat":"105","impacto":false},
+        {"cat":"Produtos  - Benefícios relativos à Cesta Básica Nacional, conforme itens relacionados no Anexo I","nome":"Farinha de Mandioca","ncm":"1106.20","nat":"105","impacto":false},
+        {"cat":"Produtos  - Benefícios relativos à Cesta Básica Nacional, conforme itens relacionados no Anexo I","nome":"Farinha, Grumos, Sêmolas, Grãos esmagados ou em Flocos, de Milho","ncm":"1102.20.00 1103.13.00 1104.19.00","nat":"108","impacto":false},
+        {"cat":"Leite, Bebidas e Compostos Lácteos e Formulas Infantis","nome":"Leite fluido pasteurizado ou ind., na forma ultrapasteurizado prod. Anexo I LC. 214/2025","ncm":"0402.10.10 0402.10.90 0402.21.10","nat":"110","impacto":false},
+        {"cat":"Leite, Bebidas e Compostos Lácteos e Formulas Infantis","nome":"Leite em pó, integral, semidesnatado ou desnatado","ncm":"0401.10.10 0401.10.90 0401.20.10","nat":"110","impacto":false},
+        {"cat":"Leite, Bebidas e Compostos Lácteos e Formulas Infantis","nome":"Leite fermentado","ncm":"0403.90.00","nat":"110","impacto":true},
+        {"cat":"Leite, Bebidas e Compostos Lácteos e Formulas Infantis","nome":"Bebidas e composto lácteos","ncm":"2202.99.00 / 0403.90.00","nat":"110","impacto":true},
+        {"cat":"Leite, Bebidas e Compostos Lácteos e Formulas Infantis","nome":"Fórmulas Infantis","ncm":"1901.10.10 1901.10.90","nat":"110","impacto":false},
+        {"cat":"Iogurte","nome":"Coalhada","ncm":"0403.90.00","nat":"110","impacto":true},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Mussarela","ncm":"0406.10.10","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Prato","ncm":"0406.90.20","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Ricota","ncm":"0406.10.90","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Azul","ncm":"0406.40.00","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Parmesão","ncm":"0406.90.10","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Provolone","ncm":"0406.90.10","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo do Reino","ncm":"0406.90.20","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Minas","ncm":"0406.90.20","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Coalho","ncm":"0406.10.90","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Manteiga","ncm":"0406.10.90","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo Gouda","ncm":"0406.90.20","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Queijo fresco não maturado","ncm":"0406.10.90","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Petit suisse","ncm":"0406.10.90","nat":"111","impacto":false},
+        {"cat":"Queijo e Requeijão","nome":"Requeijão","ncm":"0406.10.90","nat":"111","impacto":false},
+        {"cat":"Trigo e Pré mistura para fabricação de pão","nome":"Farinha de Trigo","ncm":"1101.00.10","nat":"113","impacto":false},
+        {"cat":"Trigo e Pré mistura para fabricação de pão","nome":"Pré mistura para fabricação de pão comum e pão comum","ncm":"1901.20.10","nat":"113","impacto":false},
+        {"cat":"Trigo e Pré mistura para fabricação de pão","nome":"Pão comum, de trigo","ncm":"1905.90.90","nat":"113","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Batatas, frescas ou refrigeradas","ncm":"701","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Tomates, frescos ou refrigerados","ncm":"702","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Cebolas, chalotas, alhos, alhos-porros e outros hortícolas aliáceos","ncm":"703","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Couves, couve-flor, repolho e produtos similares do gênero Brassica","ncm":"704","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Alfaces e chicórias, frescas ou refrigeradas","ncm":"705","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Cenouras, nabos, beterrabas, rabanetes e raízes comestíveis similares","ncm":"706","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Pepinos e pepininhos, frescos ou refrigerados","ncm":"707","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Legumes de vagem, frescos ou refrigerados","ncm":"708","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Outros hortícolas frescos (aspargos, berinjelas, cogumelos, pimentões, espinafres, milho doce...)","ncm":"709","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Hortícolas congelados (não cozidos ou cozidos em água/vapor)","ncm":"710","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Hortícolas conservados transitoriamente (gás sulfuroso ou água salgada)","ncm":"711","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Hortícolas secos, mesmo cortados, triturados ou em pó","ncm":"712","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Legumes de vagem secos, em grãos","ncm":"713","nat":"116","impacto":false},
+        {"cat":"Produtos Hortícolas","nome":"Mandioca, batatas-doces, tupinambos e raízes/tubérculos com alto teor de fécula","ncm":"714","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Cocos, castanhas do pará e castanha de caju, frescos ou secos","ncm":"801","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Outras frutas de casca rija (amêndoas, avelãs, nozes, pistácios, macadâmia)","ncm":"802","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Bananas, incluídas as pacovas, frescas ou secas","ncm":"803","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Tâmaras, figos, abacaxis, abacates, goiabas, mangas e mangostões","ncm":"804","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Cítricos frescos ou secos (laranjas, tangerinas, limões, limas, toranjas...)","ncm":"805","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Uvas frescas ou secas (passas)","ncm":"806","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Melões, melancias e mamões (papaias), frescos","ncm":"807","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Maçãs, pêras e marmelos, frescos","ncm":"808","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Damascos, cerejas, pêssegos, nectarinas, ameixas e abrunhos, frescos","ncm":"809","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Outras frutas frescas (morangos, framboesas, amoras, mirtilos, quivis, duriões...)","ncm":"810","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Frutas congeladas, adicionadas ou não de açúcar","ncm":"811","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Frutas conservadas transitoriamente (gás sulfuroso / água salgada)","ncm":"812","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Frutas secas (exceto posições 0801 a 0806); misturas de frutas secas","ncm":"813","nat":"116","impacto":false},
+        {"cat":"Frutas","nome":"Cascas de cítricos, de melões ou melancias, frescas ou secas","ncm":"814","nat":"116","impacto":false},
+        {"cat":"Ovos","nome":"Ovos (Ovos de aves, com casca, frescos, conservados ou cozidos)","ncm":"04.07","nat":"117","impacto":false},
+        {"cat":"Massas alimentícias","nome":"Macarrão (Prod. Anexo I LC. 214/2025)","ncm":"1902.19.00","nat":"119","impacto":false},
+        {"cat":"Massas alimentícias","nome":"Massas alimentícias recheadas","ncm":"1902.20.00","nat":"119","impacto":true},
+        {"cat":"Massas alimentícias","nome":"Outras massas alimentícias (macarrão instantâneo)","ncm":"1902.30.00","nat":"119","impacto":true},
+        {"cat":"Carnes Bovinas","nome":"Carnes de animais da espécie bovina","ncm":"—","nat":"121","impacto":false},
+        {"cat":"Carnes Bovinas","nome":"Miudezas comestíveis bovinas, frescas ou refrigeradas","ncm":"—","nat":"121","impacto":false},
+        {"cat":"Carnes Bovinas","nome":"Miudezas comestíveis bovinas, congeladas","ncm":"—","nat":"121","impacto":false},
+        {"cat":"Carnes Bovinas","nome":"Carnes bovinas salgadas, em salmoura, secas ou defumadas","ncm":"—","nat":"121","impacto":false},
+        {"cat":"Carnes Bovinas","nome":"Ossos (não inclui osseína e ossos acidulados)","ncm":"—","nat":"121","impacto":true},
+        {"cat":"Carnes Bovinas","nome":"Pâncreas de bovino","ncm":"—","nat":"121","impacto":false},
+        {"cat":"Carnes Bovinas","nome":"Sebo bovino","ncm":"—","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Aves inteiras, não cortadas em pedaços, frescas ou refrigeradas","ncm":"0207.11.00","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Aves com miudezas, congeladas","ncm":"0207.12.10","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Aves sem miudezas, congeladas","ncm":"0207.12.20","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Pedaços e miudezas de frango, frescos ou refrigerados","ncm":"0207.13.00","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Peitos de frango","ncm":"0207.14.11","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Coxas com sobrecoxas de frango","ncm":"0207.14.12","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Asas de frango","ncm":"0207.14.13","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Fígados de frango","ncm":"0207.14.31","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Moelas de frango","ncm":"0207.14.32","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Corações de frango","ncm":"0207.14.33","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Pés e patas de frango","ncm":"0207.14.34","nat":"121","impacto":false},
+        {"cat":"Aves","nome":"Carne mecanicamente separada (CMS)","ncm":"0207.14.24","nat":"121","impacto":false},
+        {"cat":"Peixes (geral)","nome":"Peixes relacionados no Anexo I da LC 214/2025","ncm":"—","nat":"122","impacto":false},
+        {"cat":"Peixes (geral)","nome":"Peixes NÃO relacionados no Anexo I da LC 214/2025","ncm":"—","nat":"122","impacto":true},
+        {"cat":"Café","nome":"Café (posição 09.01)","ncm":"09.01","nat":"123","impacto":false},
+        {"cat":"Café","nome":"Café solúvel e extratos (posição 2101.1)","ncm":"2101.1","nat":"123","impacto":false},
+        {"cat":"Açúcar","nome":"Açúcar (1701.99.00)","ncm":"1701.99.00","nat":"124","impacto":false},
+        {"cat":"Açúcar","nome":"Açúcar (1701.14.00)","ncm":"1701.14.00","nat":"124","impacto":false},
+        {"cat":"Óleo e Azeite","nome":"Óleo de soja","ncm":"1507.90.11","nat":"125","impacto":true},
+        {"cat":"Óleo e Azeite","nome":"Óleo de amendoim","ncm":"1508.90.00","nat":"125","impacto":true},
+        {"cat":"Óleo e Azeite","nome":"Azeite de oliva","ncm":"15.09","nat":"125","impacto":true},
+        {"cat":"Óleo e Azeite","nome":"Outros óleos obtidos exclusivamente de azeitonas","ncm":"1510.00.00","nat":"125","impacto":true},
+        {"cat":"Óleo e Azeite","nome":"Óleo de palma","ncm":"15.11","nat":"125","impacto":true},
+        {"cat":"Óleo e Azeite","nome":"Óleos de girassol","ncm":"15.12","nat":"125","impacto":true},
+        {"cat":"Óleo e Azeite","nome":"Óleo de coco, de amêndoa de palma ou de babaçu","ncm":"15.13","nat":"125","impacto":true},
+        {"cat":"Óleo e Azeite","nome":"Óleos de nabo silvestre","ncm":"15.14","nat":"125","impacto":true},
+        {"cat":"Manteiga","nome":"Manteiga","ncm":"0405.10.00","nat":"126","impacto":false},
+        {"cat":"Margarina","nome":"Margarina","ncm":"1517.10.00","nat":"127","impacto":false},
+        {"cat":"Higiene Pessoal","nome":"Sabonetes","ncm":"3401.11.90","nat":"128","impacto":true},
+        {"cat":"Higiene Bucal","nome":"Creme Dental","ncm":"3306.10.00","nat":"129","impacto":true},
+        {"cat":"Higiene Bucal","nome":"Fio Dental","ncm":"3306.20.00","nat":"129","impacto":true},
+        {"cat":"Higiene Bucal","nome":"Enxaguante Bucal","ncm":"3306.90.00","nat":"129","impacto":true},
+        {"cat":"Papel Higiênico","nome":"Papel Higiênico","ncm":"4818.10.00","nat":"130","impacto":true},
+        {"cat":"Aves","nome":"Fígados gordos (foies gras), frescos ou refrigerados","ncm":"0207.43.00","nat":"121","impacto":true},
+        {"cat":"Aves","nome":"Fígados gordos (foies gras), frescos ou refrigerados","ncm":"0207.53.00","nat":"121","impacto":true}
+      ],
+      "peixe": [
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Trutas (Salmo trutta, Oncorhynchus mykiss e outros)","ncm":"0302.11.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Salmões-do-pacífico","ncm":"0302.13.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Salmão-do-atlântico (Salmo salar) e salmão-do-danúbio","ncm":"0302.14.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Outros salmonídeos frescos","ncm":"0302.19.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Linguados-gigantes (Alabotes)","ncm":"0302.21.00","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Solha (Pleuronectes platessa)","ncm":"0302.22.00","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Linguados (Solea spp.)","ncm":"0302.23.00","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Albacora-branca / atum (Thunnus alalunga)","ncm":"0302.31.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Albacora-laje / atum (Thunnus albacares)","ncm":"0302.32.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Bonito-listrado / Gaiado (Katsuwonus pelamis)","ncm":"0302.33.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Atuns-azuis (Thunnus thynnus, Thunnus orientalis)","ncm":"0302.35.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Arenques (Clupea harengus, Clupea pallasii)","ncm":"0302.41.00","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Sardinhas (Sardina pilchardus, Sardinops spp.)","ncm":"0302.43.00","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Cavalinhas / Sardas (Scomber scombrus e spp.)","ncm":"0302.44.00","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Carapaus (Trachurus spp.)","ncm":"0302.45.00","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Bacalhau-do-atlântico (Gadus morhua)","ncm":"0302.51.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Tilápias (Oreochromis spp.)","ncm":"0302.71.00","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Bagre americano (Ictalurus punctatus)","ncm":"0302.72.10","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Tambaqui (Colossoma macropomum)","ncm":"0302.89.44","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Pirarucu (Arapaima gigas)","ncm":"0302.89.37","nat":"122","impacto":false},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Ovas de tainhas (Mugil spp.)","ncm":"0302.91.10","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Salmão-do-pacífico (salmão-vermelho) (Oncorhynchus nerka)","ncm":"0303.11.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Outros salmões-do-pacífico (O. gorbuscha, O. keta e outros)","ncm":"0303.12.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Salmão-do-atlântico (Salmo salar) congelado","ncm":"0303.13.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Tilápias congeladas","ncm":"0303.23.00","nat":"122","impacto":false},
+        {"cat":"Peixes Congelados","nome":"Albacora-branca (atum) congelada","ncm":"0303.41.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Atuns-azuis congelados","ncm":"0303.45.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Sardinhas congeladas","ncm":"0303.53.00","nat":"122","impacto":false},
+        {"cat":"Peixes Congelados","nome":"Bacalhau-do-atlântico congelado","ncm":"0303.63.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Tambaqui congelado","ncm":"0303.89.64","nat":"122","impacto":false},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés de tilápias, frescos ou refrigerados","ncm":"0304.31.00","nat":"122","impacto":false},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés de salmão, frescos ou refrigerados","ncm":"0304.41.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés de bacalhau, frescos ou refrigerados","ncm":"0304.71.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés de salmão congelados","ncm":"0304.81.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés de espadarte congelados","ncm":"0304.84.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Arenques (filés congelados)","ncm":"0304.86.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Atuns e bonito-listrado (filés congelados)","ncm":"0304.87.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Outros filés congelados","ncm":"0304.88.90","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Peixes e miudezas frescos ou refrigerados","ncm":"0302.52.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Peixes e miudezas frescos ou refrigerados","ncm":"0302.53.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Peixes e miudezas frescos ou refrigerados","ncm":"0302.91.90","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Peixes e miudezas frescos ou refrigerados","ncm":"0302.92.00","nat":"122","impacto":true},
+        {"cat":"Peixes Frescos/Refrigerados","nome":"Peixes e miudezas frescos ou refrigerados","ncm":"0302.99.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.14.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.19.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.42.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.43.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.44.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.46.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.49.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.64.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.65.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.91.10","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.91.90","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.92.00","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.99.10","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.99.20","nat":"122","impacto":true},
+        {"cat":"Peixes Congelados","nome":"Peixes e miudezas congelados","ncm":"0303.99.90","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.42.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.43.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.44.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.45.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.46.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.47.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.48.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.49.10","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.49.20","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.49.90","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.51.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.52.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.53.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.54.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.55.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.56.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.57.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.59.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.72.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.73.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.74.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.75.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.79.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.91.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.92.11","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.92.12","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.92.19","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.92.21","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.92.22","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.92.29","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.93.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.94.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.95.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.96.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.97.00","nat":"122","impacto":true},
+        {"cat":"Filés e Carnes de Peixe","nome":"Filés e outras carnes de peixes","ncm":"0304.99.00","nat":"122","impacto":true}
+      ]
+    };
+    
+    let currentTab = 'geral';
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let sortCol = -1;
+    let sortAsc = true;
+
+    // Lógica das Abas
+    function setTab(tab) {
+      currentTab = tab;
+      document.getElementById('tab-geral').classList.toggle('active', tab === 'geral');
+      document.getElementById('tab-peixe').classList.toggle('active', tab === 'peixe');
+      renderTable();
+    }
+
+    // Lógica dos Filtros
+    function setFilter(f) {
+      currentFilter = f;
+      ['all','impact','noimpact'].forEach(k => {
+        const el = document.getElementById('btn-'+k);
+        el.classList.remove('active','active-red');
+      });
+      const btn = document.getElementById('btn-'+f);
+      if (f === 'impact') btn.classList.add('active-red');
+      else btn.classList.add('active');
+      renderTable();
+    }
+
+    // Lógica da Busca
+    function filterTable() {
+      currentSearch = document.getElementById('searchInput').value;
+      renderTable();
+    }
+
+    // Lógica de Ordenação
+    function sortTable(col) {
+      if (sortCol === col) sortAsc = !sortAsc;
+      else { sortCol = col; sortAsc = true; }
+      renderTable();
+    }
+
+    // Recupera dados com base em filtros e busca
+    function getFilteredData() {
+      let data = DATA[currentTab].slice();
+      if (currentFilter === 'impact') data = data.filter(d => d.impacto);
+      if (currentFilter === 'noimpact') data = data.filter(d => !d.impacto);
+      if (currentSearch.trim()) {
+        const q = currentSearch.toLowerCase();
+        data = data.filter(d => d.nome.toLowerCase().includes(q) || d.ncm.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q) || d.nat.toLowerCase().includes(q));
+      }
+      if (sortCol >= 0) {
+        const keys = ['nome','cat','ncm','nat','impacto'];
+        data.sort((a, b) => {
+          let va = String(a[keys[sortCol]]), vb = String(b[keys[sortCol]]);
+          return sortAsc ? va.localeCompare(vb,'pt') : vb.localeCompare(va,'pt');
+        });
+      }
+      return data;
+    }
+
+    // Renderiza Tabela
+    function renderTable() {
+      const data = getFilteredData();
+      const total = DATA[currentTab].length;
+      const withImpact = DATA[currentTab].filter(d => d.impacto).length;
+      const showing = data.length;
+
+      document.getElementById('tableStats').innerHTML = 
+        `Mostrando <strong>${showing}</strong> resultados de ${total} totais | 
+         <span style="color:var(--danger)">${withImpact} com impacto</span> | 
+         <span style="color:var(--success)">${total - withImpact} sem impacto</span>`;
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:32px;">Nenhum produto encontrado.</td></tr>';
+        return;
+      }
+      data.forEach(item => {
+        const tr = document.createElement('tr');
+        if (item.impacto) tr.classList.add('impacted');
+        tr.innerHTML = `
+          <td><strong>${item.nome}</strong></td>
+          <td><span class="cat-pill" title="${item.cat}">${item.cat}</span></td>
+          <td style="font-family:'JetBrains Mono'; color:var(--text-muted); font-size:12px;">${item.ncm}</td>
+          <td style="font-family:'JetBrains Mono'; color:var(--brand-gold); font-size:13px; text-align:center;">${item.nat}</td>
+          <td>${item.impacto 
+             ? '<span class="badge-status red">⚠️ Cobrança a partir de Abr/26</span>'
+            : '<span class="badge-status green">✓ Mantém alíquota zero</span>'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Contagem Regressiva
+    function updateCountdown() {
+      const target = new Date('2026-04-01T00:00:00');
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').textContent = '🔴 JÁ EM VIGOR';
+        return;
+      }
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+      document.getElementById('countdown').textContent = `Faltam ${days}d ${hours}h ${mins}m`;
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+
+    // Inicialização
+    renderTable();
+  </script>
+</body>
+</html>
